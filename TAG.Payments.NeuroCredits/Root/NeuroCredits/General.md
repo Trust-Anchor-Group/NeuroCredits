@@ -45,33 +45,33 @@ if exists(Posted) then
 
 <p>
 <label for="Countries">Enable service for these **Countries**: ([ISO 3166-1 2-letter country codes](https://en.wikipedia.org/wiki/ISO_3166-1), separated by commas)</label>  
-<input id="Countries" name="Countries" type="text" value="{{GetSetting('TAG.Payments.NeuroCredits.Countries','')}}"/>
+<input id="Countries" name="Countries" type="text" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.Countries',''))}}"/>
 </p>
 
 <p>
 <label for="Currencies">Enable service for these **Currencies**: ([IBAN 3-letter currency codes](https://www.iban.com/currency-codes), separated by commas)</label>  
-<input id="Currencies" name="Currencies" type="text" value="{{GetSetting('TAG.Payments.NeuroCredits.Currencies','')}}"/>
+<input id="Currencies" name="Currencies" type="text" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.Currencies',''))}}"/>
 </p>
 
 <p>
-<label for="DefaultPersonalLimit">Default **personal** credit limit: ({{DefaultCurrency:=GetSetting('DefaultCurrency','')}})</label>  
+<label for="DefaultPersonalLimit">Default **personal** credit limit: ({{MarkdownEncode(DefaultCurrency:=GetSetting('DefaultCurrency',''))}})</label>  
 <input id="DefaultPersonalLimit" name="DefaultPersonalLimit" type="number" min="0" value="{{GetSetting('TAG.Payments.NeuroCredits.DefaultPersonalLimit',0)}}" style="max-width:20em"/>
 </p>
 
 <p>
-<label for="DefaultOrganizationalLimit">Default **organizational** credit limit: ({{DefaultCurrency}})</label>  
+<label for="DefaultOrganizationalLimit">Default **organizational** credit limit: ({{MarkdownEncode(DefaultCurrency)}})</label>  
 <input id="DefaultOrganizationalLimit" name="DefaultOrganizationalLimit" type="number" min="0" value="{{GetSetting('TAG.Payments.NeuroCredits.DefaultOrganizationalLimit',0)}}" style="max-width:20em"/>
 </p>
 
 <p>
-<label for="InvoiceFee">Invoice fee: ({{DefaultCurrency}})</label>  
+<label for="InvoiceFee">Invoice fee: ({{MarkdownEncode(DefaultCurrency)}})</label>  
 <input id="InvoiceFee" name="InvoiceFee" type="number" min="0" value="{{GetSetting('TAG.Payments.NeuroCredits.InvoiceFee',0)}}" style="max-width:20em"/>
 </p>
 
 <p>
 <label for="Period">Credit **period** (i.e. [ISO 8601 duration](https://www.digi.com/resources/documentation/digidocs//90001488-13/reference/r_iso_8601_duration_format.htm) 
 until first installment, and between installments):</label>  
-<input id="Period" name="Period" type="text" pattern="^(-?)P(?=\d|T\d)(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)([DW]))?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$" value="{{GetSetting('TAG.Payments.NeuroCredits.Period','P1M')}}" style="max-width:20em"/>
+<input id="Period" name="Period" type="text" pattern="^(-?)P(?=\d|T\d)(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)([DW]))?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.Period','P1M'))}}" style="max-width:20em"/>
 </p>
 
 <p>

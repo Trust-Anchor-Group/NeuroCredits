@@ -36,12 +36,12 @@ if exists(Posted) then
 
 <p>
 <label for="BuyEDalerTemplateId">Contract ID of template for **buying eDaler(R)**:</label>  
-<input id="BuyEDalerTemplateId" name="BuyEDalerTemplateId" type="text" value="{{GetSetting('TAG.Payments.NeuroCredits.Dev.BuyEDalerTemplateId','')}}"/>
+<input id="BuyEDalerTemplateId" name="BuyEDalerTemplateId" type="text" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.Dev.BuyEDalerTemplateId',''))}}"/>
 </p>
 
 <p>
 <label for="SellEDalerTemplateId">Contract ID of template for **selling eDaler(R)**:</label>  
-<input id="SellEDalerTemplateId" name="SellEDalerTemplateId" type="text" value="{{GetSetting('TAG.Payments.NeuroCredits.Dev.SellEDalerTemplateId','')}}"/>
+<input id="SellEDalerTemplateId" name="SellEDalerTemplateId" type="text" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.Dev.SellEDalerTemplateId',''))}}"/>
 </p>
 
 <button type="submit" class="posButton">Apply</button>

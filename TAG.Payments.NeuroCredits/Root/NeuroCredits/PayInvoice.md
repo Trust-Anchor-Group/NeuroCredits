@@ -1,5 +1,5 @@
-﻿Title: Invoice {{Nr}}
-Description: Allows a user to pay the invoice {{Nr}}.
+﻿Title: Invoice {{Str(Nr).Replace("\r"," ").Replace("\n"," ")}}
+Description: Allows a user to pay the invoice {{Str(Nr).Replace("\r"," ").Replace("\n"," ")}}.
 Date: 2023-11-07
 Author: Peter Waher
 Javascript: Settings.js
@@ -17,7 +17,7 @@ if empty(Key) or empty(Nr) then Forbidden("Access denied.");
 Invoice:=select top 1 * from TAG.Payments.NeuroCredits.Data.Invoice where InvoiceNumber=Nr;
 if !exists(Invoice) then Forbidden("Access denied.");
 if Invoice.Key!=Key then Forbidden("Access denied.");
-OneRow(s):=empty(s)?"":s.Replace("\r\n","\n").Replace("\r","\n").Replace("&","&amp;").Replace("<","&lt;").Replace(">","&gt;").Replace("\n","<br/>");
+OneRow(s):=empty(s)?"":MarkdownEncode(s.Replace("\r\n","\n").Replace("\r","\n")).Replace("\n","<br/>");
 DurationToString(D):=
 (
 	M:=[[D.Years,D.Months,D.Days,D.Hours,D.Minutes,D.Seconds],[
@@ -34,7 +34,7 @@ DurationToString(D):=
 	if k>=0 then s:=s.Remove(k,2).Insert(k," and ");
 	s
 );
-Nr}}
+MarkdownEncode(Nr)}}
 =================
 
 <div id="SimpleInformation" style="display:block">
@@ -43,9 +43,9 @@ Nr}}
 <span class="simpleName">
 {{
 if Invoice.IsOrganizational then 
-	]]((Invoice.OrganizationName))[[
+	]]((MarkdownEncode(Invoice.OrganizationName) ))[[
 else
-	]]((Invoice.PersonalName))[[;
+	]]((MarkdownEncode(Invoice.PersonalName) ))[[;
 }}
 </span>
 <br/>
@@ -100,33 +100,33 @@ else
 
 | Personal information about buyer ||
 |:----------------|:----------------|
-| First name | {{Invoice.FirstName}} |
-| Middle name | {{Invoice.MiddleName}} |
-| Last name | {{Invoice.LastName}} |
-| Personal Number | {{Invoice.PersonalNumber}} |
-| Address | {{Invoice.Address}} {{Invoice.Address2}} |
-| Area | {{Invoice.Area}} |
-| City | {{Invoice.City}} |
-| Postal Code | {{Invoice.PostalCode}} |
-| Region | {{Invoice.Region}} |
-| Country | {{Invoice.Country}} |
-| Jid | [{{Invoice.Jid}}](xmpp:{{Invoice.Jid}}) |
-| Phone | [{{Invoice.PhoneNumber}}](tel:{{Invoice.PhoneNumber}}) |
-| e-Mail | [{{Invoice.EMail}}](mailto:{{Invoice.EMail}}) |
+| First name | {{MarkdownEncode(Invoice.FirstName)}} |
+| Middle name | {{MarkdownEncode(Invoice.MiddleName)}} |
+| Last name | {{MarkdownEncode(Invoice.LastName)}} |
+| Personal Number | {{MarkdownEncode(Invoice.PersonalNumber)}} |
+| Address | {{MarkdownEncode(Invoice.Address)}} {{MarkdownEncode(Invoice.Address2)}} |
+| Area | {{MarkdownEncode(Invoice.Area)}} |
+| City | {{MarkdownEncode(Invoice.City)}} |
+| Postal Code | {{MarkdownEncode(Invoice.PostalCode)}} |
+| Region | {{MarkdownEncode(Invoice.Region)}} |
+| Country | {{MarkdownEncode(Invoice.Country)}} |
+| Jid | [{{MarkdownEncode(Invoice.Jid)}}](xmpp:{{UrlEncode(Invoice.Jid ?? "").Replace("%40","@")}}) |
+| Phone | [{{MarkdownEncode(Invoice.PhoneNumber)}}](tel:{{UrlEncode(Str(Invoice.PhoneNumber ?? "").Replace(" ","")).Replace("%2B","+")}}) |
+| e-Mail | [{{MarkdownEncode(Invoice.EMail)}}](mailto:{{UrlEncode(Invoice.EMail ?? "").Replace("%40","@")}}) |
 
 {{if Invoice.IsOrganizational then ]]
 | Organizational information about buyer ||
 |:----------------------|:----------------|
-| Organization | ((Invoice.OrganizationName)) |
-| Department | ((Invoice.Department)) |
-| Role | ((Invoice.Role)) |
-| Organization Number | ((Invoice.OrganizationNumber)) |
-| Address | ((Invoice.OrganizationAddress)) ((Invoice.OrganizationAddress2)) |
-| Area | ((Invoice.OrganizationArea)) |
-| City | ((Invoice.OrganizationCity)) |
-| Postal Code | ((Invoice.OrganizationPostalCode)) |
-| Region | ((Invoice.OrganizationRegion)) |
-| Country | ((Invoice.OrganizationCountry)) |
+| Organization | ((MarkdownEncode(Invoice.OrganizationName) )) |
+| Department | ((MarkdownEncode(Invoice.Department) )) |
+| Role | ((MarkdownEncode(Invoice.Role) )) |
+| Organization Number | ((MarkdownEncode(Invoice.OrganizationNumber) )) |
+| Address | ((MarkdownEncode(Invoice.OrganizationAddress) )) ((MarkdownEncode(Invoice.OrganizationAddress2) )) |
+| Area | ((MarkdownEncode(Invoice.OrganizationArea) )) |
+| City | ((MarkdownEncode(Invoice.OrganizationCity) )) |
+| Postal Code | ((MarkdownEncode(Invoice.OrganizationPostalCode) )) |
+| Region | ((MarkdownEncode(Invoice.OrganizationRegion) )) |
+| Country | ((MarkdownEncode(Invoice.OrganizationCountry) )) |
 [[}}
 
 {{
@@ -145,4 +145,4 @@ if !empty(Invoice.NeuroCreditsContractId) then
 </div>
 </div>
 
-![Checkout](/Checkout.md?Description={{UrlEncode("Payment of invoice "+Str(Nr))}}&IsPaid={{Invoice.IsPaid}}&Amount={{Invoice.AmountLeft}}&Currency={{Invoice.Currency}}&Country={{Invoice.Country}}&Account={{UrlEncode(Invoice.Account)}}&Callback=TAG.Payments.NeuroCredits.NeuroCreditsService.PaymentReceived&State={{Nr}}&ExcludeProvider=TAG.Payments.NeuroCredits.NeuroCreditsServiceProvider)
+![Checkout](/Checkout.md?Description={{UrlEncode("Payment of invoice "+Str(Nr))}}&IsPaid={{Invoice.IsPaid}}&Amount={{Invoice.AmountLeft}}&Currency={{UrlEncode(Invoice.Currency)}}&Country={{UrlEncode(Invoice.Country)}}&Account={{UrlEncode(Invoice.Account)}}&Callback=TAG.Payments.NeuroCredits.NeuroCreditsService.PaymentReceived&State={{UrlEncode(Nr)}}&ExcludeProvider=TAG.Payments.NeuroCredits.NeuroCreditsServiceProvider)

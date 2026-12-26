@@ -28,13 +28,13 @@ instead of the default settings provided.
 Organizations:=select * from TAG.Payments.NeuroCredits.Data.OrganizationConfiguration order by OrganizationName;
 foreach Organization in Organizations do
 (
-	]]| ((Organization.OrganizationName)) [[;
-	]]| ((Organization.OrganizationNumber)) [[;
-	]]| ((Organization.OrganizationCountry)) [[;
-	]]| ((concat(Organization.PersonalNumbers,",");)) [[;
-	]]| ((concat(Organization.PersonalCountries,",");)) [[;
+	]]| ((MarkdownEncode(Organization.OrganizationName) )) [[;
+	]]| ((MarkdownEncode(Organization.OrganizationNumber) )) [[;
+	]]| ((MarkdownEncode(Organization.OrganizationCountry) )) [[;
+	]]| ((MarkdownEncode(concat(Organization.PersonalNumbers,",") ) )) [[;
+	]]| ((MarkdownEncode(concat(Organization.PersonalCountries,",") ) )) [[;
 	]]| ((Organization.MaxCredit)) [[;
-	]]| ((Organization.Currency)) [[;
+	]]| ((MarkdownEncode(Organization.Currency) )) [[;
 	]]| ((Organization.Period)) [[;
 	]]| ((Account.PeriodInterest)) % [[;
 	]]| ((Organization.MaxInstallments)) [[;
@@ -47,8 +47,8 @@ foreach Organization in Organizations do
 }}
 
 <input id="DefaultOrganizationalLimit" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.DefaultOrganizationalLimit',0)}}"/>
-<input id="DefaultCurrency" type="hidden" value="{{GetSetting('DefaultCurrency','')}}"/>
-<input id="DefaultPeriod" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.Period','P1M')}}"/>
+<input id="DefaultCurrency" type="hidden" value="{{HtmlAttributeEncode(GetSetting('DefaultCurrency',''))}}"/>
+<input id="DefaultPeriod" type="hidden" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.Period','P1M'))}}"/>
 <input id="DefaultPeriodInterest" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.PeriodInterest',2)}}"/>
 <input id="DefaultMaxInstallments" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.MaxInstallments',6)}}"/>
 

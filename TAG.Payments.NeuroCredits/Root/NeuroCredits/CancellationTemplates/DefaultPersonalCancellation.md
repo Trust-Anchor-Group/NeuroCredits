@@ -13,7 +13,9 @@ remove the invoice reminder provided with the original invoice.
 | Purpose:        | Purchase of Neuro-Credits™              |
 {{
 
-AddStringRow(Key,Value):=
+AddStringRow(Key,Value):=AddMarkdownRow(Key,MarkdownEncode(Value));
+
+AddMarkdownRow(Key,Value):=
 (
 	if !empty(Value) then ]]| ((Key)): | ((Value)) |
 [[;
@@ -24,15 +26,15 @@ AddValueRow(Key,Value,Currency,Bold):=
 	if Value!=0 then 
 	(
 		if Bold then
-			]]| **((Key))**: | **((Value)) ((Currency))** |
+			]]| **((Key))**: | **((Value)) ((MarkdownEncode(Currency) ))** |
 [[
 		else
-			]]| ((Key)): | ((Value)) ((Currency)) |
+			]]| ((Key)): | ((Value)) ((MarkdownEncode(Currency) )) |
 [[
 	)
 );
 
-if !empty(Invoice.Message) then AddStringRow("Message",Invoice.Message.Replace("\r\n","\n").Replace("\r","\n").Replace("&","&amp;").Replace("<","&lt;").Replace(">","&gt;").Replace("\n","<br/>"));
+if !empty(Invoice.Message) then AddMarkdownRow("Message",MarkdownEncode(Invoice.Message.Replace("\r\n","\n").Replace("\r","\n")).Replace("\n","<br/>"));
 
 if Invoice.NrInstallments>1 then
 	AddStringRow("Installment", Str(Invoice.Installment)+"/"+Str(Invoice.NrInstallments));
@@ -56,32 +58,32 @@ if Invoice.AmountPaid!=0 then
 );
 }}
 
-| Recipient (Buyer)                                                                         ||
-|:-----------------|:------------------------------------------------------------------------|
-| Name:            | {{Invoice.PersonalName}}                                                |
-| Personal Number: | {{Invoice.PersonalNumber}}                                              |
-| Address:         | {{Invoice.Address}}{{empty(Invoice.Address2)?"":", "+Invoice.Address2}} |
+| Recipient (Buyer)                                                                                                         ||
+|:-----------------|:--------------------------------------------------------------------------------------------------------|
+| Name:            | {{MarkdownEncode(Invoice.PersonalName)}}                                                                |
+| Personal Number: | {{MarkdownEncode(Invoice.PersonalNumber)}}                                                              |
+| Address:         | {{MarkdownEncode(Invoice.Address)}}{{empty(Invoice.Address2)?"":", "+MarkdownEncode(Invoice.Address2)}} |
 {{
 AddStringRow("Area",Invoice.Area);
 AddStringRow("Postal Code",Invoice.PostalCode);
 AddStringRow("City",Invoice.City);
 AddStringRow("Region",Invoice.Region);
 AddStringRow("Country",Invoice.Country);
-}}| JID:             | [{{Invoice.Jid}}](xmpp:{{Invoice.Jid}})                               |
-| Phone Number:    | [{{Invoice.PhoneNumber}}](tel:{{Invoice.PhoneNumber}})                  |
-| e-Mail Address:  | [{{Invoice.EMail}}](mailto:{{Invoice.EMail}})                           |
+}}| JID:             | [{{MarkdownEncode(Invoice.Jid)}}](xmpp:{{UrlEncode(Invoice.Jid ?? "").Replace("%40","@")}})                               |
+| Phone Number:    | [{{MarkdownEncode(Invoice.PhoneNumber)}}](tel:{{UrlEncode(Str(Invoice.PhoneNumber ?? "").Replace(" ","")).Replace("%2B","+")}}) |
+| e-Mail Address:  | [{{MarkdownEncode(Invoice.EMail)}}](mailto:{{UrlEncode(Invoice.EMail ?? "").Replace("%40","@")}}) |
 
-| Sender (Seller), and payment information                                      ||
-|:-----------------|:------------------------------------------------------------|
-| Name:            | {{Billing.Sender}}                                          |
-| Tax (VAT) Nr:    | {{Billing.TaxNr}}                                           |
-| Contact e-mail:  | [{{Billing.ContactEMail}}](mailto:{{Billing.ContactEMail}}) |
+| Sender (Seller), and payment information                                                                                          ||
+|:-----------------|:----------------------------------------------------------------------------------------------------------------|
+| Name:            | {{MarkdownEncode(Billing.Sender)}}                                                                              |
+| Tax (VAT) Nr:    | {{MarkdownEncode(Billing.TaxNr)}}                                                                               |
+| Contact e-mail:  | [{{MarkdownEncode(Billing.ContactEMail)}}](mailto:{{UrlEncode(Billing.ContactEMail ?? "").Replace("%40","@")}}) |
 {{
-if !empty(Billing.ContactPhone) then AddStringRow("Contact phone","["+Billing.ContactPhone+"](tel:"+Billing.ContactPhone+")");
+if !empty(Billing.ContactPhone) then AddMarkdownRow("Contact phone","["+MarkdownEncode(Billing.ContactPhone)+"](tel:"+UrlEncode(Str(Billing.ContactPhone).Replace(" ","")).Replace("%2B","+")+")");
 if !empty(Billing.Reference) then AddStringRow("Sender reference",Billing.Reference);
 AddStringRow("Address",Billing.SenderAddress);
 AddStringRow("Country",Billing.SenderCountry);
-if !empty(Billing.WebPage) then AddStringRow("WebPage","<"+Billing.WebPage+">");
+if !empty(Billing.WebPage) then AddMarkdownRow("WebPage","<"+Str(Billing.WebPage).Replace("{","%7B").Replace("}","%7D").Replace("<","%3C").Replace(">","%3E").Replace("\r","").Replace("\n","")+">");
 AddStringRow("Bank Account",Billing.BankAccount);
 AddStringRow("IBAN",Billing.Iban);
 AddStringRow("Account holder's name",Billing.BankAccountName);

@@ -51,32 +51,32 @@ if exists(Posted) then
 
 <p>
 <label for="Address">E-mail address:</label>  
-<input id="Address" name="Address" type="email" value="{{GetSetting('TAG.Payments.NeuroCredits.SMTP.Address','')}}"/>
+<input id="Address" name="Address" type="email" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.SMTP.Address',''))}}"/>
 </p>
 
 <p>
 <label for="Host">SMTP Host:</label>  
-<input id="Host" name="Host" type="text" value="{{GetSetting('TAG.Payments.NeuroCredits.SMTP.Host','')}}"/>
+<input id="Host" name="Host" type="text" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.SMTP.Host',''))}}"/>
 </p>
 
 <p>
 <label for="Port">SMTP Port:</label>  
-<input id="Port" name="Port" type="number" min="1" max="65535" value="{{GetSetting('TAG.Payments.NeuroCredits.SMTP.Port',25)}}"/>
+<input id="Port" name="Port" type="number" min="1" max="65535" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.SMTP.Port',25))}}"/>
 </p>
 
 <p>
 <label for="Account">Account Name:</label>  
-<input id="Account" name="Account" type="text" value="{{GetSetting('TAG.Payments.NeuroCredits.SMTP.Account','')}}"/>
+<input id="Account" name="Account" type="text" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.SMTP.Account',''))}}"/>
 </p>
 
 <p>
 <label for="Password">Account Password:</label>  
-<input id="Password" name="Password" type="password" value="{{GetSetting('TAG.Payments.NeuroCredits.SMTP.Password','')}}"/>
+<input id="Password" name="Password" type="password" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.SMTP.Password',''))}}"/>
 </p>
 
 <p>
 <label for="TestRecipient">Test Recipient:</label>  
-<input id="TestRecipient" name="TestRecipient" type="email" value="{{GetSetting('TAG.Payments.NeuroCredits.SMTP.TestRecipient','')}}"/>
+<input id="TestRecipient" name="TestRecipient" type="email" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.SMTP.TestRecipient',''))}}"/>
 </p>
 
 <button type="submit" class="posButton">Apply & Test</button>

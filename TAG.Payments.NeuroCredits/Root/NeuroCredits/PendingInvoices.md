@@ -32,11 +32,11 @@ order by
 foreach Invoice in Invoices do
 (
 	]]| ((Invoice.InvoiceNumber)) [[;
-	]]| ((Invoice.IsOrganizational ? Invoice.OrganizationName : Invoice.PersonalName)) [[;
-	]]| ((Invoice.IsOrganizational ? Invoice.OrganizationNumber : Invoice.PersonalNumber)) [[;
+	]]| ((Invoice.IsOrganizational ? MarkdownEncode(Invoice.OrganizationName) : MarkdownEncode(Invoice.PersonalName) )) [[;
+	]]| ((Invoice.IsOrganizational ? MarkdownEncode(Invoice.OrganizationNumber) : MarkdownEncode(Invoice.PersonalNumber) )) [[;
 	]]| ((Invoice.TotalAmount)) [[;
 	]]| ((Invoice.AmountLeft)) [[;
-	]]| ((Invoice.Currency)) [[;
+	]]| ((MarkdownEncode(Invoice.Currency) )) [[;
 	]]| ((Invoice.Created)) [[;
 	]]| ((Invoice.DueDate.ToShortDateString();)) [[;
 	]]| ((Invoice.NrReminders)) [[;

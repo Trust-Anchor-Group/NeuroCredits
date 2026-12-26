@@ -28,11 +28,11 @@ instead of the default settings provided.
 Accounts:=select * from TAG.Payments.NeuroCredits.Data.AccountConfiguration order by Account;
 foreach Account in Accounts do
 (
-	]]| `((Account.Account))` [[;
-	]]| ((Account.PersonalNumber)) [[;
-	]]| ((Account.Country)) [[;
+	]]| <code>((MarkdownEncode(Account.Account) ))</code> [[;
+	]]| ((MarkdownEncode(Account.PersonalNumber) )) [[;
+	]]| ((MarkdownEncode(Account.Country) )) [[;
 	]]| ((Account.MaxCredit)) [[;
-	]]| ((Account.Currency)) [[;
+	]]| ((MarkdownEncode(Account.Currency) )) [[;
 	]]| ((Account.Period)) [[;
 	]]| ((Account.PeriodInterest)) % [[;
 	]]| ((Account.MaxInstallments)) [[;
@@ -45,8 +45,8 @@ foreach Account in Accounts do
 }}
 
 <input id="DefaultPersonalLimit" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.DefaultPersonalLimit',0)}}"/>
-<input id="DefaultCurrency" type="hidden" value="{{GetSetting('DefaultCurrency','')}}"/>
-<input id="DefaultPeriod" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.Period','P1M')}}"/>
+<input id="DefaultCurrency" type="hidden" value="{{HtmlAttributeEncode(GetSetting('DefaultCurrency',''))}}"/>
+<input id="DefaultPeriod" type="hidden" value="{{HtmlAttributeEncode(GetSetting('TAG.Payments.NeuroCredits.Period','P1M'))}}"/>
 <input id="DefaultPeriodInterest" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.PeriodInterest',2)}}"/>
 <input id="DefaultMaxInstallments" type="hidden" value="{{GetSetting('TAG.Payments.NeuroCredits.MaxInstallments',6)}}"/>
 
